@@ -20,12 +20,12 @@ El enlace de vista previa de Arena es temporal: depende de que el entorno y el p
 
 ### Publicación permanente en GitHub Pages
 
-Se incluye `.github/workflows/deploy-pages.yml`. Comprueba formato, ejecuta pruebas, compila y publica `dist/`. Se dispara al enviar cambios a `main` o a la rama de trabajo actual; no sube datos locales del navegador.
+Se incluye `.github/workflows/deploy-pages.yml`. Comprueba formato, ejecuta pruebas y compila `dist/` al enviar cambios a `main` o a la rama de trabajo actual. **Solo publica desde `main`**, respetando las protecciones del entorno `github-pages`. No sube datos locales del navegador.
 
-1. Publica estos cambios en el repositorio desde la rama de trabajo (mediante un push o una solicitud de cambios hacia `main`).
-2. Un administrador debe abrir [Settings → Pages](https://github.com/Chainff17/MaxEnergy/settings/pages) y seleccionar **GitHub Actions** como origen. La conexión de esta sesión respondió `403 Resource not accessible by integration` al intentar activar Pages; no se ha habilitado ni publicado automáticamente.
-3. Con Pages habilitado, envía los cambios para disparar el flujo. Si ya existe una ejecución fallida, vuelve a ejecutarla desde **Actions → Publicar MaxEnergy**. Si el flujo ya está en `main`, también puedes iniciarlo manualmente con **Run workflow**.
-4. Revisa que el trabajo **Publicar sitio** termine correctamente. El flujo mostrará el enlace definitivo. La dirección prevista con la configuración predeterminada es `https://chainff17.github.io/MaxEnergy/`, pero no debe considerarse activa hasta confirmar el despliegue.
+1. Pages ya aparece habilitado con **GitHub Actions** como origen. La configuración puede consultarse en [Settings → Pages](https://github.com/Chainff17/MaxEnergy/settings/pages).
+2. Integra la aplicación en `main` mediante una solicitud de cambios aprobada. El entorno permite únicamente esa rama; la conexión de esta sesión no puede modificar esa protección, y el flujo no intenta eludirla.
+3. La integración en `main` disparará la publicación. Una vez que el flujo esté en `main`, también puede iniciarse manualmente con **Actions → Publicar MaxEnergy → Run workflow**, seleccionando `main`.
+4. Revisa que el trabajo **Publicar sitio** termine correctamente. El flujo mostrará el enlace definitivo. La dirección configurada es `https://chainff17.github.io/MaxEnergy/`, pero no debe considerarse activa hasta confirmar el despliegue.
 
 No se necesita configurar Supabase para publicar esta versión. Publicar la interfaz **no convierte el almacenamiento local en una base de datos compartida** ni habilita usuarios y contraseñas.
 

@@ -41,6 +41,8 @@ jobs:
 
   deploy:
     name: Publicar sitio
+    # Respect the environment policy: only main can publish the public site.
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
